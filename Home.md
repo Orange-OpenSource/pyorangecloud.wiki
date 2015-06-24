@@ -88,9 +88,9 @@ WARNING: Before providing its consent, the user is expected to have accepted the
 To start operating with the library you need to import the module and instantiate the class OrangeCloudClient passing application keys and authentification code:
     
 _      from pyorangecloud import OrangeCloudClient_
-      _app = {'clientId':'xxx','clientSecret':'yyyyy',_
-             _`'redirectUri':'http://my:redirect/uri'}_
-      _client = OrangeCloudClient(app,authCode='xxx')_
+_      app = {'clientId':'xxx','clientSecret':'yyyyy',_
+_             'redirectUri':'http://my:redirect/uri'}_
+_      client = OrangeCloudClient(app,authCode='xxx')_
 
 The client is ready for usage. Additional parameters may be passed to the constructor.
 If you want to track exchanged http data, pass debugFlags='H'. Pass debugFlags='C' for debug specific to this module, or path both for full debug (debugFlags='HC')
@@ -112,10 +112,10 @@ The call returns a long integer (number of bytes):
 To list your folder contents, simply call listFolder passing the folderId or no parameters (default root directory assumed in that case).
 Here is an example of code displaying subfolder and file names with their file type.
 
-`print("Default folder listing ...")
- folderInfo = client.listFolder() 
- for f in folderInfo['subfolders']+folderInfo['files']:
-    print (f['name'] + ' ' + f.get('type',''))
+`     print("Default folder listing ...")
+      folderInfo = client.listFolder() 
+      for f in folderInfo['subfolders']+folderInfo['files']:
+         print (f['name'] + ' ' + f.get('type',''))
 `
 
 Alternatively you may use recursive versions to list folders and files. The operation listAllFolders list all folders and subfolders - recursively - of a given folder and the operation listAllFiles list folders and files. The 'displayable' file path is included in the response.
