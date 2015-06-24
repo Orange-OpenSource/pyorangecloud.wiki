@@ -63,6 +63,11 @@ The AUTH_CODE may be left blank if your last command was done before one hour (s
 
 In order to be able to make calls to the Orange Cloud API using the PyOrangeCloud, you need credentials for your application: they are used by the backend platform to identify your application and thus to allow it to make calls to the Cloud API. You get these credentials when you register your application on the Orange Partner Portal.
 
+* a client identifier: a unique ID provided by the Orange backend server to identify your application
+* a client secret: it is used to sign/crypt the requests and must be shared by the client and server
+* a redirect url: this is an url you provide. It will be used later on, during the user authentication 
+process. It has to be known by the server for security reasons.
+
 At the end of this registration process, you will be provided with:
 These three pieces of information will need to be passed to the constructor of the OrangeCloudClient class. 
 
@@ -107,10 +112,11 @@ The call returns a long integer (number of bytes):
 To list your folder contents, simply call listFolder passing the folderId or no parameters (default root directory assumed in that case).
 Here is an example of code displaying subfolder and file names with their file type.
 
-`print("Default folder listing ...")`
-`folderInfo = client.listFolder() `
-`for f in folderInfo['subfolders']+folderInfo['files']:`
-    `print (f['name'] + ' ' + f.get('type',''))`
+`print("Default folder listing ...")
+ folderInfo = client.listFolder() 
+ for f in folderInfo['subfolders']+folderInfo['files']:
+    print (f['name'] + ' ' + f.get('type',''))
+`
 
 Alternatively you may use recursive versions to list folders and files. The operation listAllFolders list all folders and subfolders - recursively - of a given folder and the operation listAllFiles list folders and files. The 'displayable' file path is included in the response.
 `client.listAllFiles()`
