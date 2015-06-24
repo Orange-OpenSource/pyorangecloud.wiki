@@ -86,13 +86,11 @@ WARNING: Before providing its consent, the user is expected to have accepted the
 ### OrangeCloudClient constructor
 
 To start operating with the library you need to import the module and instantiate the class OrangeCloudClient passing application keys and authentification code:
-
-`      
-      from pyorangecloud import OrangeCloudClient
-      app = {'clientId':'xxx','clientSecret':'yyyyy',
-             `'redirectUri':'http://my:redirect/uri'}
-      client = OrangeCloudClient(app,authCode='xxx')
-`
+    
+_      from pyorangecloud import OrangeCloudClient_
+      _app = {'clientId':'xxx','clientSecret':'yyyyy',_
+             _`'redirectUri':'http://my:redirect/uri'}_
+      _client = OrangeCloudClient(app,authCode='xxx')_
 
 The client is ready for usage. Additional parameters may be passed to the constructor.
 If you want to track exchanged http data, pass debugFlags='H'. Pass debugFlags='C' for debug specific to this module, or path both for full debug (debugFlags='HC')
