@@ -1,5 +1,10 @@
 # PyOrangeCloud Documentation
 
+*     Introduction
+*     Download, Install & Test
+*     Quick Start
+*     Reference
+
 ## Introduction
 
  PyOrangeCloud is a python binding (client library) of the Orange Cloud API. The Cloud API allows programmatically to access user data (folders, files) stored on the Orange Cloud. The pyorangecloud python module gives straighforward access to all operations of the API, hiding complexity of token and session management.
@@ -45,15 +50,24 @@ The AUTH_CODE may be left blank if your last command was done before one hour (s
 
 ## Quick Start
 
+*     Getting available space
+*     Listing folder contents
+*     Get detailed file information
+*     Creating a folder
+*     Uploading a file
+*     Deleting file
+*     Deleting folder
+
+
 ### Obtaining API keys
 
 In order to be able to make calls to the Orange Cloud API using the PyOrangeCloud, you need credentials for your application: they are used by the backend platform to identify your application and thus to allow it to make calls to the Cloud API. You get these credentials when you register your application on the Orange Partner Portal.
 
 At the end of this registration process, you will be provided with:
 
-    * a client identifier: a unique ID provided by the Orange backend server to identify your application
-    * a client secret: it is used to sign/crypt the requests and must be shared by the client and server
-    * a redirect url: this is an url you provide. It will be used later on, during the user authentication process. It has to be known by the server for security reasons.
+    a client identifier: a unique ID provided by the Orange backend server to identify your application
+    a client secret: it is used to sign/crypt the requests and must be shared by the client and server
+    a redirect url: this is an url you provide. It will be used later on, during the user authentication process. It has to be known by the server for security reasons.
 
 These three pieces of information will need to be passed to the constructor of the OrangeCloudClient class. 
 
@@ -74,8 +88,8 @@ WARNING: Before providing its consent, the user is expected to have accepted the
 To start operating with the library you need to import the module and instantiate the class OrangeCloudClient passing application keys and authentification code:
 
 `from pyorangecloud import OrangeCloudClient`
-
-`app = {'clientId':'xxx','clientSecret':'yyyyy','redirectUri':'http://my:redirect/uri'}`
+`app = {'clientId':'xxx','clientSecret':'yyyyy',`
+       `'redirectUri':'http://my:redirect/uri'}`
 `client = OrangeCloudClient(app,authCode='xxx')`
 
 The client is ready for usage. Additional parameters may be passed to the constructor.
