@@ -88,13 +88,8 @@ WARNING: Before providing its consent, the user is expected to have accepted the
 To start operating with the library you need to import the module and instantiate the class OrangeCloudClient passing application keys and authentification code:
     
 > from pyorangecloud import OrangeCloudClient
-
-> app = {'clientId':'xxx','clientSecret':'yyyyy',
-
->        "redirectUri":"http://my:redirect/uri"}
-
+> app = {'clientId':'xxx','clientSecret':'yyyyy',"redirectUri":"http://my:redirect/uri"}
 > client = OrangeCloudClient(app,authCode='xxx')
-
 >
 
 The client is ready for usage. Additional parameters may be passed to the constructor.
@@ -126,7 +121,6 @@ Here is an example of code displaying subfolder and file names with their file t
 > for f in folderInfo['subfolders']+folderInfo['files']:
 > 
 >     print (f['name'] + ' ' + f.get('type',''))
-
 
 Alternatively you may use recursive versions to list folders and files. The operation listAllFolders list all folders and subfolders - recursively - of a given folder and the operation listAllFiles list folders and files. The 'displayable' file path is included in the response.
 > client.listAllFiles()
