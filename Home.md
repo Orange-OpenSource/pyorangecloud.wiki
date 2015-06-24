@@ -138,7 +138,7 @@ The example below is similar to the previous one except that more information is
 > 
 > for d in folderInfo['subfolders']:
 > 
->     print (d['name'])
+>     print(d['name'])
 > 
 > files = folderInfo['files']
 > 
@@ -146,7 +146,7 @@ The example below is similar to the previous one except that more information is
 > 
 >     details = client.getFileInfo(f['id'])
 >
->     print ("%(name)s: type:%(type)s size:%(size)s date:%(creationDate)s" % details)
+>     print("%(name)s: type:%(type)s size:%(size)s date:%(creationDate)s" % details)
 >
 ### Downloading a file
 
