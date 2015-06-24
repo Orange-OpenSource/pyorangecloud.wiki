@@ -34,9 +34,9 @@ Open the pyorangecloud_launcher.py in your favorite editor, and edit the configu
 Ensure you have just obtained a fresh authorization code from a user (see url in Obtaining User Consent).
 
 Then launch:
-`python pyorangecloud_launcher.py -c {userAuthCode} freeservice`
+python pyorangecloud_launcher.py -c {userAuthCode} freeservice
     This will display user free space.
-`python pyorangecloud_launcher.py -c {userAuthCode} listFolder`
+python pyorangecloud_launcher.py -c {userAuthCode} listFolder
     This will display user root directory
 Pass -d H to get http traces, pass -h to get the list of all commands
 
@@ -86,4 +86,72 @@ If you want provide you own directory for store a cache of folder paths, pass pa
 If you want to bypass folder path caching, pass pathsStorage=None or pathsStorage="none" (default value is CURRDIR to mean that current directory is used).
 
 The currently used token and the active session id (ssid) may be obtained by calling getAccessToken() and getSessionId(). However, calling these two functions is generally not needed unless the code wants to manage token persistence storage by its own. 
+
+To get the remaining space available for storage, call the freespace operation :
+`print("My available space is: %s" % client.freespace())`
+
+The call returns a long integer (number of bytes):
+`My available space is: 53597116521`
+
+### Listing your folders
+
+To list your folder contents, simply call listFolder passing the folderId or no parameters (default root directory assumed in that case).
+Here is an example of code displaying subfolder and file names with their file type.
+
+`print("Default folder listing ...")`
+`folderInfo = client.listFolder() `
+`for f in folderInfo['subfolders']+folderInfo['files']:`
+    `print (f['name'] + ' ' + f.get('type',''))`
+
+Alternatively you may use recursive versions to list folders and files. The operation listAllFolders list all folders and subfolders - recursively - of a given folder and the operation listAllFiles list folders and files. The 'displayable' file path is included in the response.
+`client.listAllFiles()`
+
+Warning: Your application may have restricted rights when accessing user folders and files. In this case the default directory is not the root directory but the one specific to the application. 
+
+### Retrieving file details
+
+Once you have a list of files, you can get more information about a particular file calling getFileInfo.
+The example below is similar to the previous one except that more information is displayed on files.
+
+`print("Default folder listing ...")`
+`folderInfo = client.listFolder()`
+`for d in folderInfo['subfolders']:`
+    `print (d['name'])`
+`files = folderInfo['files']`
+`for f in files:`
+    `details = client.getFileInfo(f['id'])`
+    `print ("%(name)s: type:%(type)s size:%(size)s date:%(creationDate)s" % details)`
+
+### Downloading a file
+
+To download a file, simply call download operation, passing either the fileId or the download url of the file (obtained as part of the result of getFileInfo) in addition of passing the target directory or taget file path.
+client.downloadFile(fileId,"/my/target/directory-or-file")
+
+### Creating a folder
+
+In order to create a new directory, call createFolder with its name and the parent folder id. It returns the new folder info.
+`folderInfo = client.createFolder("myfoldername",myFolderId)`
+
+If the request succeeded, you should receive the python disctionary that contains the result of a folder listing of the newly created directory:
+
+### Uploading a file
+
+Uploading a file is straightforward and simply requires the name of the file and the file path. If the mimetype cannot be derived from the file extension you should also pass the mimetype. As a variant of operation call you may pass directly a content (text or binary data) in place of the file path. To distinguish from both cases when passing a file path you should prefix with '@' character.
+Below a example of two uploads:
+fileId1 = client.uploadFile("test.txt",folderInfo['id'],"This is my content...","text/plain")
+fileId2 = client.uploadFile("mypicture.jpg",folderInfo['id'],"@/my/file/location/mypicture.jpg")
+
+### Deleting a file
+
+To delete a file, call the deleteFile operation with an fileId or a file path prefixed by '@'.
+Below an example:
+client.deleteFile(fileId)
+
+### Deleting a folder
+
+To delete a folder, call the deleteFolder operation with an folderId or a folder path prefixed by '@'.
+Below an example:
+client.deleteFolder(folderId)
+
+Warning: all files and subfolders contained inside the folder to be deleted will be deleted as well. 
 
