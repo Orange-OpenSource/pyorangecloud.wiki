@@ -88,9 +88,13 @@ WARNING: Before providing its consent, the user is expected to have accepted the
 To start operating with the library you need to import the module and instantiate the class OrangeCloudClient passing application keys and authentification code:
     
 > from pyorangecloud import OrangeCloudClient
+
 > app = {'clientId':'xxx','clientSecret':'yyyyy',
+
 >        "redirectUri":"http://my:redirect/uri"}
+
 > client = OrangeCloudClient(app,authCode='xxx')
+
 >
 
 The client is ready for usage. Additional parameters may be passed to the constructor.
@@ -120,6 +124,7 @@ Here is an example of code displaying subfolder and file names with their file t
 > folderInfo = client.listFolder()
 > 
 > for f in folderInfo['subfolders']+folderInfo['files']:
+> 
 >     print (f['name'] + ' ' + f.get('type',''))
 
 
@@ -134,14 +139,21 @@ Once you have a list of files, you can get more information about a particular f
 The example below is similar to the previous one except that more information is displayed on files.
 
 > print("Default folder listing ...")
+> 
 > folderInfo = client.listFolder()
+> 
 > for d in folderInfo['subfolders']:
+> 
 >     print (d['name'])
+> 
 > files = folderInfo['files']
+> 
 > for f in files:
+> 
 >     details = client.getFileInfo(f['id'])
+>
 >     print ("%(name)s: type:%(type)s size:%(size)s date:%(creationDate)s" % details)
-
+>
 ### Downloading a file
 
 To download a file, simply call download operation, passing either the fileId or the download url of the file (obtained as part of the result of getFileInfo) in addition of passing the target directory or taget file path.
@@ -159,6 +171,7 @@ If the request succeeded, you should receive the python disctionary that contain
 Uploading a file is straightforward and simply requires the name of the file and the file path. If the mimetype cannot be derived from the file extension you should also pass the mimetype. As a variant of operation call you may pass directly a content (text or binary data) in place of the file path. To distinguish from both cases when passing a file path you should prefix with '@' character.
 Below a example of two uploads:
 > fileId1 = client.uploadFile("test.txt",folderInfo['id'],"This is my content...","text/plain")
+> 
 > fileId2 = client.uploadFile("mypicture.jpg",folderInfo['id'],"@/my/file/location/mypicture.jpg")
 
 ### Deleting a file
