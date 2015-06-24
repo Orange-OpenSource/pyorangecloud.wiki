@@ -157,19 +157,23 @@ If the request succeeded, you should receive the python disctionary that contain
 Uploading a file is straightforward and simply requires the name of the file and the file path. If the mimetype cannot be derived from the file extension you should also pass the mimetype. As a variant of operation call you may pass directly a content (text or binary data) in place of the file path. To distinguish from both cases when passing a file path you should prefix with '@' character.
 Below a example of two uploads:
 ```
-fileId1 = client.uploadFile("test.txt",folderInfo['id'],"This is my content...","text/plain")
-fileId2 = client.uploadFile("mypicture.jpg",folderInfo['id'],"@/my/file/location/mypicture.jpg")
+fileId1 = client.uploadFile("test.txt",folderInfo['id'],
+             "This is my content...","text/plain")
+fileId2 = client.uploadFile("mypicture.jpg",folderInfo['id'],
+             "@/my/file/location/mypicture.jpg")
 ```
 ### Deleting a file
 
 To delete a file, call the deleteFile operation with an fileId or a file path prefixed by '@'.
 Below an example:
+
 `client.deleteFile(fileId)`
 
 ### Deleting a folder
 
 To delete a folder, call the deleteFolder operation with an folderId or a folder path prefixed by '@'.
 Below an example:
+
 `client.deleteFolder(folderId)`
 
 Warning: all files and subfolders contained inside the folder to be deleted will be deleted as well. 
