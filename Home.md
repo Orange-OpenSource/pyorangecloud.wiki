@@ -64,11 +64,6 @@ The AUTH_CODE may be left blank if your last command was done before one hour (s
 In order to be able to make calls to the Orange Cloud API using the PyOrangeCloud, you need credentials for your application: they are used by the backend platform to identify your application and thus to allow it to make calls to the Cloud API. You get these credentials when you register your application on the Orange Partner Portal.
 
 At the end of this registration process, you will be provided with:
-
-    a client identifier: a unique ID provided by the Orange backend server to identify your application
-    a client secret: it is used to sign/crypt the requests and must be shared by the client and server
-    a redirect url: this is an url you provide. It will be used later on, during the user authentication process. It has to be known by the server for security reasons.
-
 These three pieces of information will need to be passed to the constructor of the OrangeCloudClient class. 
 
 ### Obtaining user consent
