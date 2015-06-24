@@ -88,7 +88,9 @@ WARNING: Before providing its consent, the user is expected to have accepted the
 To start operating with the library you need to import the module and instantiate the class OrangeCloudClient passing application keys and authentification code:
     
 > from pyorangecloud import OrangeCloudClient
-> app = {'clientId':'xxx','clientSecret':'yyyyy',"redirectUri":"http://my:redirect/uri"}
+>
+> app = {'clientId':'xxx','clientSecret':'yyyyy',
+>        "redirectUri":"http://my:redirect/uri"}
 > client = OrangeCloudClient(app,authCode='xxx')
 >
 
